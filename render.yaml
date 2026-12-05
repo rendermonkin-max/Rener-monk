@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rendermonk
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DATABASE_URL
+        sync: false
+      - key: MANUS_API_URL
+        sync: false
+      - key: MANUS_API_KEY
+        sync: false
+      - key: MANUS_JWT_SECRET
+        generateValue: true
+      - key: MANUS_PROJECT_ID
+        sync: false
